@@ -8,9 +8,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.iconify.addIcon
@@ -55,10 +55,7 @@ internal class UtilsPage : DemoPage() {
         val readout = Readout.NAME { show() }
         readout.set("demo:star · body ${storedBodyLength} chars · ${storedWidth}×${storedHeight}")
         registrationSection.body.append(
-            row(
-                createIconifyIcon("demo:star") { width = "2.5rem"; height = "2.5rem" },
-                readout.root,
-            ),
+            Row.NAME { add(createIconifyIcon("demo:star") { width = "2.5rem"; height = "2.5rem" }, readout.root) },
             codeText("addIcon(\"demo:star\", js(\"{ body, width, height }\"))"),
         )
 
@@ -80,7 +77,7 @@ internal class UtilsPage : DemoPage() {
         val nameLine = paragraph()
         binder.bind(nameLine) { it.nameLine + " → " + built.name }
 
-        svgSection.body.append(exampleBox(null, codeText(built.svg)), colourLine, emojiLine, nameLine)
+        svgSection.body.append(ExampleBox.NAME { add(codeText(built.svg)) }, colourLine, emojiLine, nameLine)
 
         val cssSection = SectionBlock.NAME { show(english.cssTitle, english.cssHint) }
         binder.bind(cssSection.heading) { it.cssTitle }

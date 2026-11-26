@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -27,7 +27,7 @@ internal class GalleryPage : DemoPage() {
         binder.bind(section.hint) { it.sectionHint }
 
         val cards = featuredIcons.map { name ->
-            exampleBox(name, createIconifyIcon(name) { width = "2rem"; height = "2rem" })
+            ExampleBox.NAME { show(name); add(createIconifyIcon(name) { width = "2rem"; height = "2rem" }) }
         }
         section.body.append(Grid.NAME { show(200); add(*cards.toTypedArray()) })
 

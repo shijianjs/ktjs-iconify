@@ -7,9 +7,9 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
@@ -62,7 +62,7 @@ internal class LoaderPage : DemoPage() {
 
         showState()
         section.body.append(
-            exampleBox(null, row(field, button), status.root, output),
+            ExampleBox.NAME { add(Row.NAME { add(field, button) }, status.root, output) },
         )
 
         val note = paragraph().apply { textContent = english.note }

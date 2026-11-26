@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -33,7 +33,7 @@ internal class ModesPage : DemoPage() {
                 height = "2.5rem"
                 if (example.mode == "mask") inlineStyle.apply { color = `var`(LumoCustomProperties.PRIMARY_COLOR) }
             }
-            exampleBox(example.name, element)
+            ExampleBox.NAME { show(example.name); add(element) }
         }
         section.body.append(Grid.NAME { show(180); add(*cards.toTypedArray()) })
 

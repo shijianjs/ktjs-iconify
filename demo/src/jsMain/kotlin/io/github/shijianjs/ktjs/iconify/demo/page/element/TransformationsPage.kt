@@ -8,7 +8,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -25,14 +25,11 @@ internal class TransformationsPage : DemoPage() {
         binder.bind(transformSection.hint) { it.transformHint }
 
         val cards = transforms.map { transform ->
-            exampleBox(
-                transform.caption,
-                createIconifyIcon("mdi:arrow-right") {
+            ExampleBox.NAME { show(transform.caption); add(createIconifyIcon("mdi:arrow-right") {
                     width = "2.5rem"
                     height = "2.5rem"
                     transform.configure(this)
-                },
-            )
+                }) }
         }
         transformSection.body.append(Grid.NAME { show(160); add(*cards.toTypedArray()) })
 
