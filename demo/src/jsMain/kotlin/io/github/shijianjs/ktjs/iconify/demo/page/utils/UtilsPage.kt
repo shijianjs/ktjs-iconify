@@ -62,7 +62,7 @@ internal class UtilsPage : DemoPage() {
             codeText("addIcon(\"demo:star\", js(\"{ body, width, height }\"))"),
         )
 
-        val registrationNote = paragraph(english.registrationNote)
+        val registrationNote = paragraph().apply { textContent = english.registrationNote }
         binder.bind(registrationNote) { it.registrationNote }
         registrationSection.body.append(registrationNote)
 

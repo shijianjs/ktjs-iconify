@@ -65,7 +65,7 @@ internal class LoaderPage : DemoPage() {
             exampleBox(null, row(field, button), status.root, output),
         )
 
-        val note = paragraph(english.note)
+        val note = paragraph().apply { textContent = english.note }
         binder.bind(note) { it.note }
         section.body.append(note)
 

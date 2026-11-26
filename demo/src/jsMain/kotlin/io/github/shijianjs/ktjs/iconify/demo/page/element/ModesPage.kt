@@ -37,7 +37,7 @@ internal class ModesPage : DemoPage() {
         }
         section.body.append(Grid.NAME { show(180); add(*cards.toTypedArray()) })
 
-        val note = paragraph(english.maskNote)
+        val note = paragraph().apply { textContent = english.maskNote }
         binder.bind(note) { it.maskNote }
         section.body.append(note, codeText("createIconifyIcon(\"mdi:star\") { mode = \"mask\" }"))
 

@@ -31,7 +31,7 @@ internal class GalleryPage : DemoPage() {
         }
         section.body.append(Grid.NAME { show(200); add(*cards.toTypedArray()) })
 
-        val note = paragraph(english.note)
+        val note = paragraph().apply { textContent = english.note }
         binder.bind(note) { it.note }
         section.body.append(note)
 
