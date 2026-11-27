@@ -11,9 +11,8 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
 import io.github.shijianjs.ktjs.iconify.loadIcon
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.textfield.createTextField
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import web.dom.document
 import web.events.addEventHandler
@@ -24,13 +23,13 @@ import web.pointer.PointerEvent
 
 /** One form: a field, a button, a status line and the rendered result. */
 internal class LoaderPage : DemoPage() {
-    private val field = createTextField {
+    private val field = VaadinTagName.textField {
         placeholder = "mdi:home"
         value = "ph:rocket-launch"
         required = true
     }
 
-    private val button = createButton {
+    private val button = VaadinTagName.button {
         addTheme(ButtonVariants.primary)
         textContent = english.buttonLabel
     }
