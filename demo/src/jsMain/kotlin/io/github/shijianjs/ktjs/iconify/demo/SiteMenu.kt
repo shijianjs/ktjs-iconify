@@ -10,35 +10,53 @@ import io.github.shijianjs.ktjs.iconify.demo.page.loader.LoaderPage
 import io.github.shijianjs.ktjs.iconify.demo.page.utils.UtilsPage
 import io.github.shijianjs.ktjs.dom.element.invoke
 
-/** The upstream npm releases the wrappers follow; the navbar shows the Kotlin version instead. */
-const val SITE_VERSION: String = "Kotlin/JS 2.4.21"
+object SiteMenu {
 
-/** The documentation site. */
-const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-iconify/"
+    /** The upstream npm releases the wrappers follow; the navbar shows the Kotlin version instead. */
+    const val VERSION: String = "Kotlin/JS 2.4.21"
 
-/** Dokka reference assembled by pagesSite next to the demo. */
-const val API_URL: String = "https://shijianjs.github.io/ktjs-iconify/api/"
+    /** The documentation site. */
+    const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-iconify/"
 
-/** Source repository, linked from the navbar's link menu. */
-const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-iconify"
+    /** Dokka reference assembled by pagesSite next to the demo. */
+    const val API_URL: String = "https://shijianjs.github.io/ktjs-iconify/api/"
 
-internal val START: Group = Group("start", "lucide:sparkles")
+    /** Source repository, linked from the navbar's link menu. */
+    const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-iconify"
 
-internal val ELEMENT: Group = Group("element", "lucide:component")
+    /** Group ids; `SiteTexts.groupTitles` is keyed by these. */
+    object Groups {
+        const val ELEMENT: String = "element"
+        const val START: String = "start"
+        const val UTILS: String = "utils"
+    }
 
-internal val UTILS: Group = Group("utils", "lucide:braces")
+    /** Page ids; the router keys pages by them, `SiteTexts.pageTitles` is keyed by these. */
+    object Pages {
+        const val LOADER: String = "loader"
+        const val MODES: String = "modes"
+        const val OVERVIEW: String = "overview"
+        const val TRANSFORMATIONS: String = "transformations"
+        const val UTILS: String = "utils"
+    }
 
-/**
- * The site: one entry per page, and one page per capability the wrappers cover.
- *
- * Adding a page means adding one entry here and its titles in [siteTexts].
- */
-fun siteMenu(): DemoMenu = DemoMenu(
-    listOf(
-        Entry("overview", START) { GalleryPage.NAME() },
-        Entry("transformations", ELEMENT) { TransformationsPage.NAME() },
-        Entry("modes", ELEMENT) { ModesPage.NAME() },
-        Entry("utils", UTILS) { UtilsPage.NAME() },
-        Entry("loader", UTILS) { LoaderPage.NAME() },
-    ),
-)
+    private val start: Group = Group(Groups.START, "lucide:sparkles")
+
+    private val element: Group = Group(Groups.ELEMENT, "lucide:component")
+
+    private val utils: Group = Group(Groups.UTILS, "lucide:braces")
+
+    /**
+     * The site: one entry per page. Adding a page means one entry here and its titles in
+     * [SiteTexts]; the sidebar, the breadcrumb and the router all derive from this list.
+     */
+    val menu: DemoMenu = DemoMenu(
+        listOf(
+            Entry(Pages.OVERVIEW, start) { GalleryPage.NAME() },
+            Entry(Pages.TRANSFORMATIONS, element) { TransformationsPage.NAME() },
+            Entry(Pages.MODES, element) { ModesPage.NAME() },
+            Entry(Pages.UTILS, utils) { UtilsPage.NAME() },
+            Entry(Pages.LOADER, utils) { LoaderPage.NAME() },
+        ),
+    )
+}
