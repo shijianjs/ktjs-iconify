@@ -15,12 +15,12 @@ import web.html.HtmlTagName
 /** The landing page: one section of cards, one card per icon. */
 internal class GalleryPage : DemoPage() {
     init {
-        texts.bind(HtmlTagName.a { textContent = english.docsLink; href = "docs/guide/icon-element" }) { it.docsLink }
+        texts.bind(HtmlTagName.a { textContent = english.docsLink; href = "docs/guide/icon-element" }) { textContent = it.docsLink }
             .also { addLink(it) }
 
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }
-        texts.bind(section.heading) { it.sectionTitle }
-        texts.bind(section.hint) { it.sectionHint }
+        texts.bind(section.heading) { textContent = it.sectionTitle }
+        texts.bind(section.hint) { textContent = it.sectionHint }
 
         val cards = featuredIcons.map { name ->
             ExampleBox.NAME { show(name); add(createIconifyIcon(name) { width = "2rem"; height = "2rem" }) }
@@ -28,7 +28,7 @@ internal class GalleryPage : DemoPage() {
         section.body.append(Grid.NAME { show(200); add(*cards.toTypedArray()) })
 
         val note = HtmlTagName.p().apply { textContent = english.note }
-        texts.bind(note) { it.note }
+        texts.bind(note) { textContent = it.note }
         section.body.append(note)
 
         body.append(section.root)

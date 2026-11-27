@@ -45,13 +45,13 @@ internal class LoaderPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }
-        texts.bind(section.heading) { it.sectionTitle }
-        texts.bind(section.hint) { it.sectionHint }
+        texts.bind(section.heading) { textContent = it.sectionTitle }
+        texts.bind(section.hint) { textContent = it.sectionHint }
 
         // The field's label is a property, not text content: a text node on the host would land in the
         // light DOM slot and be ignored by the component, so the language block below writes it.
         field.label = english.fieldLabel
-        texts.bind(button) { it.buttonLabel }
+        texts.bind(button) { textContent = it.buttonLabel }
 
         button.addEventHandler(PointerEvent.CLICK) { submit() }
 
@@ -61,7 +61,7 @@ internal class LoaderPage : DemoPage() {
         )
 
         val note = HtmlTagName.p().apply { textContent = english.note }
-        texts.bind(note) { it.note }
+        texts.bind(note) { textContent = it.note }
         section.body.append(note)
 
         body.append(section.root)

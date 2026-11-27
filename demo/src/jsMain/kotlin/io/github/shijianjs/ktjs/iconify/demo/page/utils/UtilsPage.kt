@@ -45,8 +45,8 @@ internal class UtilsPage : DemoPage() {
         storedHeight = (stored?.height ?: 0.0).toInt()
 
         val registrationSection = SectionBlock.NAME { show(english.registrationTitle, english.registrationHint) }
-        texts.bind(registrationSection.heading) { it.registrationTitle }
-        texts.bind(registrationSection.hint) { it.registrationHint }
+        texts.bind(registrationSection.heading) { textContent = it.registrationTitle }
+        texts.bind(registrationSection.hint) { textContent = it.registrationHint }
 
         val readout = Readout.NAME { show() }
         readout.set("demo:star · body ${storedBodyLength} chars · ${storedWidth}×${storedHeight}")
@@ -56,28 +56,28 @@ internal class UtilsPage : DemoPage() {
         )
 
         val registrationNote = HtmlTagName.p().apply { textContent = english.registrationNote }
-        texts.bind(registrationNote) { it.registrationNote }
+        texts.bind(registrationNote) { textContent = it.registrationNote }
         registrationSection.body.append(registrationNote)
 
         val svgSection = SectionBlock.NAME { show(english.svgTitle, english.svgHint) }
-        texts.bind(svgSection.heading) { it.svgTitle }
-        texts.bind(svgSection.hint) { it.svgHint }
+        texts.bind(svgSection.heading) { textContent = it.svgTitle }
+        texts.bind(svgSection.hint) { textContent = it.svgHint }
 
         // Computed once. The three lines below are bound rather than written, so a language switch
         // rewrites their label and keeps the measured value — it never re-runs the conversion.
         val built = buildSvg()
         val colourLine = HtmlTagName.p()
-        texts.bind(colourLine) { it.colourLine + ": " + built.colour }
+        texts.bind(colourLine) { textContent = it.colourLine + ": " + built.colour }
         val emojiLine = HtmlTagName.p()
-        texts.bind(emojiLine) { it.emojiLine + " → " + built.emoji }
+        texts.bind(emojiLine) { textContent = it.emojiLine + " → " + built.emoji }
         val nameLine = HtmlTagName.p()
-        texts.bind(nameLine) { it.nameLine + " → " + built.name }
+        texts.bind(nameLine) { textContent = it.nameLine + " → " + built.name }
 
         svgSection.body.append(ExampleBox.NAME { add(HtmlTagName.code { ink(); textContent = built.svg }) }, colourLine, emojiLine, nameLine)
 
         val cssSection = SectionBlock.NAME { show(english.cssTitle, english.cssHint) }
-        texts.bind(cssSection.heading) { it.cssTitle }
-        texts.bind(cssSection.hint) { it.cssHint }
+        texts.bind(cssSection.heading) { textContent = it.cssTitle }
+        texts.bind(cssSection.hint) { textContent = it.cssHint }
         cssSection.body.append(HtmlTagName.code { ink(); textContent = buildCss() })
 
         body.append(registrationSection.root, svgSection.root, cssSection.root)

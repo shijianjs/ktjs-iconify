@@ -17,8 +17,8 @@ import web.html.HtmlTagName
 internal class TransformationsPage : DemoPage() {
     init {
         val transformSection = SectionBlock.NAME { show(english.transformTitle, english.transformHint) }
-        texts.bind(transformSection.heading) { it.transformTitle }
-        texts.bind(transformSection.hint) { it.transformHint }
+        texts.bind(transformSection.heading) { textContent = it.transformTitle }
+        texts.bind(transformSection.hint) { textContent = it.transformHint }
 
         val cards = transforms.map { transform ->
             ExampleBox.NAME { show(transform.caption); add(createIconifyIcon("mdi:arrow-right") {
@@ -30,8 +30,8 @@ internal class TransformationsPage : DemoPage() {
         transformSection.body.append(Grid.NAME { show(160); add(*cards.toTypedArray()) })
 
         val inlineSection = SectionBlock.NAME { show(english.inlineTitle, english.inlineHint) }
-        texts.bind(inlineSection.heading) { it.inlineTitle }
-        texts.bind(inlineSection.hint) { it.inlineHint }
+        texts.bind(inlineSection.heading) { textContent = it.inlineTitle }
+        texts.bind(inlineSection.hint) { textContent = it.inlineHint }
 
         val sentence = HtmlTagName.p()
         sentence.append(

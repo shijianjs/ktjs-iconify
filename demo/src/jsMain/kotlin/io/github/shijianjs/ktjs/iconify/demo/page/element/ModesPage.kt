@@ -19,8 +19,8 @@ import web.html.HtmlTagName
 internal class ModesPage : DemoPage() {
     init {
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }
-        texts.bind(section.heading) { it.sectionTitle }
-        texts.bind(section.hint) { it.sectionHint }
+        texts.bind(section.heading) { textContent = it.sectionTitle }
+        texts.bind(section.hint) { textContent = it.sectionHint }
 
         val cards = modes.map { example ->
             val element = createIconifyIcon(example.icon) {
@@ -34,7 +34,7 @@ internal class ModesPage : DemoPage() {
         section.body.append(Grid.NAME { show(180); add(*cards.toTypedArray()) })
 
         val note = HtmlTagName.p().apply { textContent = english.maskNote }
-        texts.bind(note) { it.maskNote }
+        texts.bind(note) { textContent = it.maskNote }
         section.body.append(note, HtmlTagName.code { ink(); textContent = "createIconifyIcon(\"mdi:star\") { mode = \"mask\" }" })
 
         body.append(section.root)
