@@ -632,7 +632,7 @@ klibs.io 没有需要提交的元数据文件，它从 Maven Central 和 GitHub 
   ```text
   demo/src/jsMain/kotlin/io/github/shijianjs/ktjs/iconify/demo/
   ├── Main.kt          挂载外壳：菜单 DemoMenu + 文案 SiteTexts + 版本 / 三个站点链接
-  ├── SiteMenu.kt      siteMenu()（分组与图标）与 siteCatalog()
+  ├── SiteMenu.kt      SiteMenu.menu（分组与图标）、VERSION 与三个 URL 常量
   ├── SiteTexts.kt     中英文案
   └── page/
       ├── gallery/     GalleryPage.kt          # 概览：八张图标卡
