@@ -1,21 +1,18 @@
 package io.github.shijianjs.ktjs.iconify.demo.page.utils
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Row
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
+import io.github.shijianjs.ktjs.iconify.IconifyIcon
 import io.github.shijianjs.ktjs.iconify.addIcon
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
-import io.github.shijianjs.ktjs.iconify.IconifyIcon
 import io.github.shijianjs.ktjs.iconify.getIcon
 import io.github.shijianjs.ktjs.iconify.utils.IconifyIconCustomisations
 import io.github.shijianjs.ktjs.iconify.utils.StringOrDouble
@@ -31,11 +28,10 @@ import io.github.shijianjs.ktjs.iconify.utils.stringToIcon
 import js.objects.Record
 import kotlin.js.js
 import kotlin.js.unsafeCast
+import web.html.HtmlTagName
 
 /** Three sections: local registration, SVG generation and CSS generation. */
 internal class UtilsPage : DemoPage() {
-    private val binder = Binder(texts)
-
     /** Computed once: the values are deterministic, so a language switch must not re-run them. */
     private val storedBodyLength: Int
     private val storedWidth: Int
@@ -49,49 +45,47 @@ internal class UtilsPage : DemoPage() {
         storedHeight = (stored?.height ?: 0.0).toInt()
 
         val registrationSection = SectionBlock.NAME { show(english.registrationTitle, english.registrationHint) }
-        binder.bind(registrationSection.heading) { it.registrationTitle }
-        binder.bind(registrationSection.hint) { it.registrationHint }
+        texts.bind(registrationSection.heading) { it.registrationTitle }
+        texts.bind(registrationSection.hint) { it.registrationHint }
 
         val readout = Readout.NAME { show() }
         readout.set("demo:star · body ${storedBodyLength} chars · ${storedWidth}×${storedHeight}")
         registrationSection.body.append(
             Row.NAME { add(createIconifyIcon("demo:star") { width = "2.5rem"; height = "2.5rem" }, readout.root) },
-            codeText("addIcon(\"demo:star\", js(\"{ body, width, height }\"))"),
+            HtmlTagName.code { ink(); textContent = "addIcon(\"demo:star\", js(\"{ body, width, height }\"))" },
         )
 
-        val registrationNote = paragraph().apply { textContent = english.registrationNote }
-        binder.bind(registrationNote) { it.registrationNote }
+        val registrationNote = HtmlTagName.p().apply { textContent = english.registrationNote }
+        texts.bind(registrationNote) { it.registrationNote }
         registrationSection.body.append(registrationNote)
 
         val svgSection = SectionBlock.NAME { show(english.svgTitle, english.svgHint) }
-        binder.bind(svgSection.heading) { it.svgTitle }
-        binder.bind(svgSection.hint) { it.svgHint }
+        texts.bind(svgSection.heading) { it.svgTitle }
+        texts.bind(svgSection.hint) { it.svgHint }
 
         // Computed once. The three lines below are bound rather than written, so a language switch
         // rewrites their label and keeps the measured value — it never re-runs the conversion.
         val built = buildSvg()
-        val colourLine = paragraph()
-        binder.bind(colourLine) { it.colourLine + ": " + built.colour }
-        val emojiLine = paragraph()
-        binder.bind(emojiLine) { it.emojiLine + " → " + built.emoji }
-        val nameLine = paragraph()
-        binder.bind(nameLine) { it.nameLine + " → " + built.name }
+        val colourLine = HtmlTagName.p()
+        texts.bind(colourLine) { it.colourLine + ": " + built.colour }
+        val emojiLine = HtmlTagName.p()
+        texts.bind(emojiLine) { it.emojiLine + " → " + built.emoji }
+        val nameLine = HtmlTagName.p()
+        texts.bind(nameLine) { it.nameLine + " → " + built.name }
 
-        svgSection.body.append(ExampleBox.NAME { add(codeText(built.svg)) }, colourLine, emojiLine, nameLine)
+        svgSection.body.append(ExampleBox.NAME { add(HtmlTagName.code { ink(); textContent = built.svg }) }, colourLine, emojiLine, nameLine)
 
         val cssSection = SectionBlock.NAME { show(english.cssTitle, english.cssHint) }
-        binder.bind(cssSection.heading) { it.cssTitle }
-        binder.bind(cssSection.hint) { it.cssHint }
-        cssSection.body.append(codeText(buildCss()))
+        texts.bind(cssSection.heading) { it.cssTitle }
+        texts.bind(cssSection.hint) { it.cssHint }
+        cssSection.body.append(HtmlTagName.code { ink(); textContent = buildCss() })
 
         body.append(registrationSection.root, svgSection.root, cssSection.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = texts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
+        texts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
     }
 
     companion object : UtilsPageDefaultReference() {
@@ -104,6 +98,7 @@ internal class UtilsPage : DemoPage() {
             }""",
         )
         private val english: UtilsTexts = UtilsTexts(
+            i18nLang = Langs.EN,
             title = "SVG, CSS and registration",
             summary = "`ktjs-iconify-utils` turns icon data into markup and rules, and the element accepts data " +
                 "registered locally — the build-time path.",
@@ -120,6 +115,7 @@ internal class UtilsPage : DemoPage() {
                 "element per icon.",
         )
         private val chinese: UtilsTexts = UtilsTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "SVG、CSS 与本地注册",
             summary = "`ktjs-iconify-utils` 把图标数据变成标记和规则；元素也接受本地注册的数据，这就是构建期那条路。",
             registrationTitle = "用数据注册",
@@ -133,10 +129,7 @@ internal class UtilsPage : DemoPage() {
             cssTitle = "生成的 CSS",
             cssHint = "`getIconCSS` 为 mask 或 background 模式写一条规则——一张表，而不是每个图标一个元素。",
         )
-        private val texts: Translations<UtilsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val texts: Translations<UtilsTexts> = Translations(english, chinese)
         private fun buildSvg(): SvgReport {
             val icon = getIcon("demo:star") ?: return SvgReport("(icon data unavailable)", "—", "—", "—")
             val customisations = js("({})").unsafeCast<IconifyIconCustomisations>().apply {

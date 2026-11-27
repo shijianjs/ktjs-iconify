@@ -1,48 +1,42 @@
 package io.github.shijianjs.ktjs.iconify.demo.page.gallery
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
+import web.html.HtmlTagName
 
 /** The landing page: one section of cards, one card per icon. */
 internal class GalleryPage : DemoPage() {
-    private val binder = Binder(texts)
-
     init {
-        binder.bind(anchor(english.docsLink, "docs/guide/icon-element")) { it.docsLink }
+        texts.bind(HtmlTagName.a { textContent = english.docsLink; href = "docs/guide/icon-element" }) { it.docsLink }
             .also { addLink(it) }
 
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }
-        binder.bind(section.heading) { it.sectionTitle }
-        binder.bind(section.hint) { it.sectionHint }
+        texts.bind(section.heading) { it.sectionTitle }
+        texts.bind(section.hint) { it.sectionHint }
 
         val cards = featuredIcons.map { name ->
             ExampleBox.NAME { show(name); add(createIconifyIcon(name) { width = "2rem"; height = "2rem" }) }
         }
         section.body.append(Grid.NAME { show(200); add(*cards.toTypedArray()) })
 
-        val note = paragraph().apply { textContent = english.note }
-        binder.bind(note) { it.note }
+        val note = HtmlTagName.p().apply { textContent = english.note }
+        texts.bind(note) { it.note }
         section.body.append(note)
 
         body.append(section.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = texts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
+        texts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
     }
 
     companion object : GalleryPageDefaultReference() {
@@ -58,6 +52,7 @@ internal class GalleryPage : DemoPage() {
             "simple-icons:iconify",
         )
         private val english: GalleryTexts = GalleryTexts(
+            i18nLang = Langs.EN,
             title = "Overview",
             summary = "A gallery of icons the wrapper renders with nothing but a name: no SVG markup, no " +
                 "icon font, no CSS sprite.",
@@ -69,6 +64,7 @@ internal class GalleryPage : DemoPage() {
             docsLink = "How the element works",
         )
         private val chinese: GalleryTexts = GalleryTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "概览",
             summary = "这里每张卡片只有一个图标名：没有 SVG 标记、没有图标字体，也没有 CSS 雪碧图。",
             sectionTitle = "精选图标",
@@ -77,9 +73,6 @@ internal class GalleryPage : DemoPage() {
                 "显式调用 `loadIcon` 时，失败会以异常形式返回。",
             docsLink = "图标元素详解",
         )
-        private val texts: Translations<GalleryTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val texts: Translations<GalleryTexts> = Translations(english, chinese)
     }
 }

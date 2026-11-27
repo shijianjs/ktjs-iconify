@@ -1,17 +1,14 @@
 package io.github.shijianjs.ktjs.iconify.demo.page.loader
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Row
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
 import io.github.shijianjs.ktjs.iconify.loadIcon
 import io.github.shijianjs.ktjs.vaadin.button.ButtonVariants
@@ -27,8 +24,6 @@ import web.pointer.PointerEvent
 
 /** One form: a field, a button, a status line and the rendered result. */
 internal class LoaderPage : DemoPage() {
-    private val binder = Binder(texts)
-
     private val field = createTextField {
         placeholder = "mdi:home"
         value = "ph:rocket-launch"
@@ -50,13 +45,13 @@ internal class LoaderPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }
-        binder.bind(section.heading) { it.sectionTitle }
-        binder.bind(section.hint) { it.sectionHint }
+        texts.bind(section.heading) { it.sectionTitle }
+        texts.bind(section.hint) { it.sectionHint }
 
         // The field's label is a property, not text content: a text node on the host would land in the
-        // light DOM slot and be ignored by the component, so it is written in `applyTranslation`.
+        // light DOM slot and be ignored by the component, so the language block below writes it.
         field.label = english.fieldLabel
-        binder.bind(button) { it.buttonLabel }
+        texts.bind(button) { it.buttonLabel }
 
         button.addEventHandler(PointerEvent.CLICK) { submit() }
 
@@ -65,11 +60,17 @@ internal class LoaderPage : DemoPage() {
             ExampleBox.NAME { add(Row.NAME { add(field, button) }, status.root, output) },
         )
 
-        val note = paragraph().apply { textContent = english.note }
-        binder.bind(note) { it.note }
+        val note = HtmlTagName.p().apply { textContent = english.note }
+        texts.bind(note) { it.note }
         section.body.append(note)
 
         body.append(section.root)
+        texts {
+            setTitle(it.title)
+            setSummary(it.summary)
+            field.label = it.fieldLabel
+            showState()
+        }
     }
 
     private fun submit() {
@@ -99,7 +100,7 @@ internal class LoaderPage : DemoPage() {
     }
 
     private fun showState() {
-        val current = texts[shownIn]
+        val current = texts.current
         status.set(
             when (val value = state) {
                 is LoaderState.Idle -> current.idle
@@ -113,25 +114,9 @@ internal class LoaderPage : DemoPage() {
         field.disabled = state is LoaderState.Loading
     }
 
-    /**
-     * The language the page is currently shown in; the layout calls [applyTranslation] first.
-     *
-     * Not lang: that name is an attribute of HTMLElement (the lang a page element would carry).
-     */
-    private var shownIn: Lang = Langs.EN
-
-    override fun applyTranslation(lang: Lang) {
-        shownIn = lang
-        val current = texts[shownIn]
-        setTitle(current.title)
-        setSummary(current.summary)
-        field.label = current.fieldLabel
-        binder.apply(lang)
-        showState()
-    }
-
     companion object : LoaderPageDefaultReference() {
         private val english: LoaderTexts = LoaderTexts(
+            i18nLang = Langs.EN,
             title = "Load an icon by name",
             summary = "`loadIcon` asks the Iconify API for one name and resolves with the icon data. The element " +
                 "that renders it is created from the same name.",
@@ -146,6 +131,7 @@ internal class LoaderPage : DemoPage() {
                 "`loadIcon` (throws) and `getIcon` (answers null).",
         )
         private val chinese: LoaderTexts = LoaderTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "按名字加载图标",
             summary = "`loadIcon` 向 Iconify API 索要一个名字并解析出图标数据，渲染它的元素由同一个名字创建。",
             sectionTitle = "任意名字，按需加载",
@@ -157,9 +143,6 @@ internal class LoaderPage : DemoPage() {
             unknownError = "未知错误",
             note = "名字不存在时 promise 会失败——这正是 `loadIcon`（抛错）与 `getIcon`（给 null）的区别。",
         )
-        private val texts: Translations<LoaderTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val texts: Translations<LoaderTexts> = Translations(english, chinese)
     }
 }

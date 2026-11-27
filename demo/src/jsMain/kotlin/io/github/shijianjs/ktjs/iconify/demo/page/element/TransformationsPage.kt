@@ -1,28 +1,24 @@
 package io.github.shijianjs.ktjs.iconify.demo.page.element
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
 import web.dom.document
+import web.html.HtmlTagName
 
 /** Two sections: the attribute matrix, and what `inline` changes. */
 internal class TransformationsPage : DemoPage() {
-    private val binder = Binder(texts)
-
     init {
         val transformSection = SectionBlock.NAME { show(english.transformTitle, english.transformHint) }
-        binder.bind(transformSection.heading) { it.transformTitle }
-        binder.bind(transformSection.hint) { it.transformHint }
+        texts.bind(transformSection.heading) { it.transformTitle }
+        texts.bind(transformSection.hint) { it.transformHint }
 
         val cards = transforms.map { transform ->
             ExampleBox.NAME { show(transform.caption); add(createIconifyIcon("mdi:arrow-right") {
@@ -34,25 +30,23 @@ internal class TransformationsPage : DemoPage() {
         transformSection.body.append(Grid.NAME { show(160); add(*cards.toTypedArray()) })
 
         val inlineSection = SectionBlock.NAME { show(english.inlineTitle, english.inlineHint) }
-        binder.bind(inlineSection.heading) { it.inlineTitle }
-        binder.bind(inlineSection.hint) { it.inlineHint }
+        texts.bind(inlineSection.heading) { it.inlineTitle }
+        texts.bind(inlineSection.hint) { it.inlineHint }
 
-        val sentence = paragraph()
+        val sentence = HtmlTagName.p()
         sentence.append(
             document.createTextNode("Inline: "),
             createIconifyIcon("mdi:heart") { inline = true },
             document.createTextNode(" → one character, one baseline, one line height."),
         )
-        inlineSection.body.append(sentence, codeText("createIconifyIcon(\"mdi:heart\") { inline = true }"))
+        inlineSection.body.append(sentence, HtmlTagName.code { ink(); textContent = "createIconifyIcon(\"mdi:heart\") { inline = true }" })
 
         body.append(transformSection.root, inlineSection.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = texts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
+        texts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
     }
 
     companion object : TransformationsPageDefaultReference() {
@@ -65,6 +59,7 @@ internal class TransformationsPage : DemoPage() {
             Transform("flip vertical") { flip = "vertical" },
         )
         private val english: TransformationsTexts = TransformationsTexts(
+            i18nLang = Langs.EN,
             title = "Rotate and flip",
             summary = "`rotate` and `flip` are element attributes rather than CSS transforms, so they also work " +
                 "in the modes where a CSS transform would not.",
@@ -74,6 +69,7 @@ internal class TransformationsPage : DemoPage() {
             inlineHint = "`inline = true` drops the shadow DOM, so the glyph behaves like a character in the text run.",
         )
         private val chinese: TransformationsTexts = TransformationsTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "旋转与镜像",
             summary = "`rotate` 与 `flip` 是元素属性而不是 CSS transform，所以在 CSS transform 不起作用的模式下同样有效。",
             transformTitle = "同一个图标的六种朝向",
@@ -81,9 +77,6 @@ internal class TransformationsPage : DemoPage() {
             inlineTitle = "内联渲染",
             inlineHint = "`inline = true` 不使用 shadow DOM，字形就像文本里的一个字符。",
         )
-        private val texts: Translations<TransformationsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val texts: Translations<TransformationsTexts> = Translations(english, chinese)
     }
 }
