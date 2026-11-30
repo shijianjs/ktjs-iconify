@@ -3,6 +3,17 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+configurations.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        // `ktjs-demo-kit`'s POM asks for the *released* wrapper, and this build produces that very
+        // module from source. Two npm workspaces with one name are rejected at install time
+        // (EDUPLICATEWORKSPACE), so the released coordinate is swapped for the project: the copy
+        // being edited is the only one.
+        substitute(module("io.github.shijianjs:ktjs-iconify-icon"))
+            .using(project(":ktjs-iconify-icon"))
+    }
+}
+
 // The demo shell (`ktjs-demo-kit`) is built from Vaadin's published wrapper, which ships the
 // JavaScript side of `@vaadin/vaadin-lumo-styles` but not the CSS: that is a page-level `<link>`.
 // The CSS package arrives as a transitive npm dependency, and npm decides where it lives: under the
