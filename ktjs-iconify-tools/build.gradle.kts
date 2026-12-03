@@ -37,7 +37,7 @@ kotlin {
             // `DownloadOptions` exposes the global `URLSearchParams`, which the public API takes
             // from `web.url` rather than declaring a copy of it.
             api(libs.kotlin.browser)
-            implementation(npm("@iconify/tools", upstreamVersion))
+            npm("@iconify/tools", upstreamVersion)
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

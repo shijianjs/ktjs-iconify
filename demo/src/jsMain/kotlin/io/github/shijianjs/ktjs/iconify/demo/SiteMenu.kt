@@ -13,7 +13,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** The upstream npm releases the wrappers follow; the navbar shows the Kotlin version instead. */
-    const val VERSION: String = "Kotlin/JS 2.4.21"
+    const val VERSION: String = "Kotlin/JS 2.5.0"
 
     /** The documentation site. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-iconify/"

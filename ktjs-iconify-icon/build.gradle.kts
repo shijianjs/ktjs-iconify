@@ -36,7 +36,7 @@ kotlin {
             // `api`: the attribute accessors (`noObserverAttr`) expose wrapper-kit's `Attribute` in
             // the public surface. It is the attribute-only half of the kit — no npm, no cssom.
             api(libs.ktjs.wrapper.kit)
-            implementation(npm("iconify-icon", upstreamVersion))
+            npm("iconify-icon", upstreamVersion)
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

@@ -648,7 +648,7 @@ klibs.io 没有需要提交的元数据文件，它从 Maven Central 和 GitHub 
 - demo 的两个构建期拷贝任务：`copyLumoStyles` 从 npm workspace 的
   `node_modules/@vaadin/vaadin-lumo-styles/dist` 拷 `lumo.css` / `utility.css`（kit 外壳用 Vaadin 组件，
   缺 Lumo 变量会裸样式），`brandAssets` 从 `docs/src/jsMain/resources/static/img` 拷 logo 进 `img/`——
-  两处都挂在 `jsProcessResources` 上。`compilerOptions.target = "es2015"`：Vaadin 25 的组件包是 ES2022
+  两处都挂在 `jsProcessResources` 上。`compilerOptions.target = "es2020"`：Vaadin 25 的组件包是 ES2022
   起点，目标不能留默认的 ES5。
 - demo 的端到端测试是 `demo` 的 JVM 目标里的 Playwright JUnit 5 套件
   （`demo/src/jvmTest/kotlin/demo/e2e`）：Playwright 驱动打包后的

@@ -32,7 +32,7 @@ kotlin {
     sourceSets {
         jsMain.dependencies {
             api(project(":ktjs-iconify-types"))
-            implementation(npm("@iconify/utils", upstreamVersion))
+            npm("@iconify/utils", upstreamVersion)
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

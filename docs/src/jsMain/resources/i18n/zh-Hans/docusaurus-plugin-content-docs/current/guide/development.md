@@ -32,7 +32,7 @@ sidebar_position: 7
 
 ## 设计说明
 
-- Kotlin 2.4.21、Kotlin/JS IR、ES module 输出（`useEsModules()`）。浏览器测试走 Playwright 测试 DSL
+- Kotlin 2.5.0、Kotlin/JS IR、ES module 输出（`useEsModules()`）。浏览器测试走 Playwright 测试 DSL
   （`browser { test { chromium() } }`），不是 Karma。
 - `@JsModule` 声明必须保持 ESM 安全：顶层 `external val` 加 `@JsName` 会变成默认导入，所以只有具名导出的模块
   （如 `iconify-icon`）声明成带具名属性的 `external object`。

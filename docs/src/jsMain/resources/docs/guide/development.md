@@ -34,7 +34,7 @@ After adding or upgrading an npm dependency, refresh the shared lock file **befo
 
 ## Design notes
 
-- Kotlin 2.4.21, Kotlin/JS IR, ES module output (`useEsModules()`). Browser tests run through the
+- Kotlin 2.5.0, Kotlin/JS IR, ES module output (`useEsModules()`). Browser tests run through the
   Playwright-based test DSL (`browser { test { chromium() } }`), not Karma.
 - `@JsModule` declarations must stay ESM-safe: a top-level `external val` with `@JsName` becomes a default
   import, so modules with named exports only (such as `iconify-icon`) are declared as an `external object`
