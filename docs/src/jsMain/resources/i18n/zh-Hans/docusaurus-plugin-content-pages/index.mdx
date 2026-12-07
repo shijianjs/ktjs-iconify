@@ -4,13 +4,14 @@ description: Iconify 生态的 Kotlin/JS 封装
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-iconify-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* `<ktjs-…>` 这一段来自 ktjs-docusaurus kit：Gradle 插件把它的 bundle 发布到 `static/ktjs-client/`，
     `ClientModule.kt` 在页面 hydrate 之后加载它。`href` 一律相对，这样两种 locale 前缀下都能用；
-    `logo` 通过 import 拿 URL，部署在哪个 `baseUrl` 下都正确。 */}
+    `logo` 通过 `useBaseUrl` 拿 URL，部署在哪个 `baseUrl` 下都正确
+    （这个 SVG 不能 import：本站启用了 SVGR，拿到的是 React 组件）。 */}
 
-<ktjs-hero logo-src={logo} title="ktjs-iconify" tagline="Iconify 生态的 Kotlin/JS 封装，类型来自上游声明">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-iconify-logo.svg')} title="ktjs-iconify" tagline="Iconify 生态的 Kotlin/JS 封装，类型来自上游声明">
 
 <ktjs-action kind="primary" href="guide/getting-started">开始使用</ktjs-action>
 
