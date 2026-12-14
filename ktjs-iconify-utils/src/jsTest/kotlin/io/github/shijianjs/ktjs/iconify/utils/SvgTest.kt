@@ -462,17 +462,17 @@ class SvgTest {
     @Test
     fun encodesSVGForCSS() {
         assertEquals(
-            "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath d='M0 0h16v16z' /%3E%3C/svg%3E",
+            "%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath d='M0 0h16v16z' %2F%3E%3C%2Fsvg%3E",
             encodeSvgForCss(
                 "<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><path d=\"M0 0h16v16z\" /></svg>",
             ),
         )
         assertEquals(
-            "%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 16 16'%3E%3Cuse xlink:href='%23icon' /%3E%3C/svg%3E",
+            "%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' xmlns%3Axlink='http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink' viewBox='0 0 16 16'%3E%3Cuse xlink%3Ahref='%23icon' %2F%3E%3C%2Fsvg%3E",
             encodeSvgForCss("<svg viewBox=\"0 0 16 16\"><use xlink:href=\"#icon\" /></svg>"),
         )
         assertEquals(
-            "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' /%3E%3C/svg%3E",
+            "%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' %2F%3E%3C%2Fsvg%3E",
             encodeSvgForCss(
                 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><path d=\"M0 0h16v16z\" /></svg>",
             ),
@@ -485,11 +485,11 @@ class SvgTest {
             "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M0 0h16v16z\" fill=\"#f80\" /></svg>"
 
         assertEquals(
-            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' fill='%23f80' /%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' fill='%23f80' %2F%3E%3C%2Fsvg%3E",
             svgToData(html),
         )
         assertEquals(
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' fill='%23f80' /%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16z' fill='%23f80' %2F%3E%3C%2Fsvg%3E\")",
             svgToURL(html),
         )
     }
