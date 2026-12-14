@@ -1,5 +1,7 @@
 # ktjs-iconify
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-iconify-logo.svg" width="120" alt="ktjs-iconify"></p>
+
 Kotlin/JS wrappers for the [Iconify](https://iconify.design/) ecosystem.
 
 [English](README.md) | [简体中文](README.zh-CN.md)

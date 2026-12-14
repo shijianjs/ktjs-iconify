@@ -1,5 +1,7 @@
 # ktjs-iconify
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-iconify-logo.svg" width="120" alt="ktjs-iconify"></p>
+
 [Iconify](https://iconify.design/) 生态的 Kotlin/JS wrapper。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
