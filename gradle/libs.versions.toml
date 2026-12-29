@@ -41,7 +41,7 @@ ktjs-dom-kit = "0.3.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
-ktjs-wrapper-kit = "0.1.0"
+ktjs-wrapper-kit = "0.1.1"
 
 # `ktjs-docusaurus`'s Gradle plugin: the same version line as the wrapper klib above, but its own
 # `-kt.N` revision, and shipped from `mavenLocal` while the site is developed against a working tree.
