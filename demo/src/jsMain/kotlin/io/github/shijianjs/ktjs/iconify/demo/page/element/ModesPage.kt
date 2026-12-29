@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.iconify.createIconifyIcon
 import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.html.HtmlTagName
 
 /** One section of mode cards; the mask example is tinted to show that it takes the text colour. */
