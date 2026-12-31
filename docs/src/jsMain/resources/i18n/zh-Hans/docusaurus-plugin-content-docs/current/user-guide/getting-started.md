@@ -9,8 +9,8 @@ sidebar_position: 2
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.7-kt.3")
-    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.4-kt.3")
+    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.8-kt.7")
+    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.5-kt.7")
 }
 ```
 

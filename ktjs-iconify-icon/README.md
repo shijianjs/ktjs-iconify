@@ -1,6 +1,6 @@
 # ktjs-iconify-icon
 
-Kotlin/JS wrapper for the [`iconify-icon`](https://www.npmjs.com/package/iconify-icon) 3.0.4 Web
+Kotlin/JS wrapper for the [`iconify-icon`](https://www.npmjs.com/package/iconify-icon) 3.0.5 Web
 Component.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
@@ -9,7 +9,7 @@ Component.
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-icon?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-icon)
 
-**Wrapper version:** `3.0.4-kt.3`, tracking upstream `iconify-icon` 3.0.4. See the
+**Wrapper version:** `3.0.5-kt.7`, tracking upstream `iconify-icon` 3.0.5. See the
 [versioning rule](../README.md#versioning).
 
 Browser only. Importing the module loads `iconify-icon`, which registers the `<iconify-icon>`

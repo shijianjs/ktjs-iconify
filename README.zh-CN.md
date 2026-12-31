@@ -18,10 +18,10 @@
 
 | 模块 | npm 包 | 上游版本 | Wrapper 版本 | Maven Central | 运行环境 |
 | --- | --- | --- | --- | --- | --- |
-| [ktjs-iconify-types](ktjs-iconify-types/README.zh-CN.md) | `@iconify/types` | 2.0.0 | 2.0.0-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-types?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-types) | 纯类型，无运行时代码 |
-| [ktjs-iconify-utils](ktjs-iconify-utils/README.zh-CN.md) | `@iconify/utils` | 3.1.7 | 3.1.7-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-utils?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-utils) | 浏览器与 Node.js |
-| [ktjs-iconify-tools](ktjs-iconify-tools/README.zh-CN.md) | `@iconify/tools` | 5.0.14 | 5.0.14-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-tools?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-tools) | 仅 Node.js |
-| [ktjs-iconify-icon](ktjs-iconify-icon/README.zh-CN.md) | `iconify-icon` | 3.0.4 | 3.0.4-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-icon?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-icon) | 浏览器，Web Component |
+| [ktjs-iconify-types](ktjs-iconify-types/README.zh-CN.md) | `@iconify/types` | 2.0.0 | 2.0.0-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-types?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-types) | 纯类型，无运行时代码 |
+| [ktjs-iconify-utils](ktjs-iconify-utils/README.zh-CN.md) | `@iconify/utils` | 3.1.8 | 3.1.8-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-utils?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-utils) | 浏览器与 Node.js |
+| [ktjs-iconify-tools](ktjs-iconify-tools/README.zh-CN.md) | `@iconify/tools` | 5.0.14 | 5.0.14-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-tools?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-tools) | 仅 Node.js |
+| [ktjs-iconify-icon](ktjs-iconify-icon/README.zh-CN.md) | `iconify-icon` | 3.0.5 | 3.0.5-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-icon?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-icon) | 浏览器，Web Component |
 
 `ktjs-iconify-utils` 依赖 `ktjs-iconify-types`，`ktjs-iconify-tools` 依赖 `ktjs-iconify-utils`；
 依赖均以 `api` 暴露，引入一个模块即可同时获得共享的图标类型。
@@ -84,7 +84,7 @@ GitHub Pages 站点（根目录为文档，`/demo/` 为演示页，`/api/` 为 D
 
 ## 设计说明
 
-- Kotlin 2.4.21，Kotlin/JS IR，输出 ES modules（`useEsModules()`）。浏览器测试走新版
+- Kotlin 2.5.0，Kotlin/JS IR，输出 ES modules（`useEsModules()`）。浏览器测试走新版
   Playwright 测试 DSL（`browser { test { chromium() } }`），不再使用 Karma。
 - `@JsModule` 声明必须兼容 ESM：顶层 `external val` 配 `@JsName` 会编译成 default import，
   只有具名导出的包（如 `iconify-icon`）要用 `external object` + 具名属性声明。
@@ -102,9 +102,9 @@ GitHub Pages 站点（根目录为文档，`/demo/` 为演示页，`/api/` 为 D
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.7-kt.3")
-    implementation("io.github.shijianjs:ktjs-iconify-tools:5.0.14-kt.3")
-    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.4-kt.3")
+    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.8-kt.7")
+    implementation("io.github.shijianjs:ktjs-iconify-tools:5.0.14-kt.7")
+    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.5-kt.7")
 }
 ```
 

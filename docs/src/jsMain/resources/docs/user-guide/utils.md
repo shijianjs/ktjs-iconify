@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # Utils
 
-`ktjs-iconify-utils` wraps `@iconify/utils` 3.1.7, which works in both browsers and Node.js. It re-exports
+`ktjs-iconify-utils` wraps `@iconify/utils` 3.1.8, which works in both browsers and Node.js. It re-exports
 `ktjs-iconify-types` with `api` scope, so the icon data types come along.
 
 | Area | Representative functions |

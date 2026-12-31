@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # Utils
 
-`ktjs-iconify-utils` 封装 `@iconify/utils` 3.1.7，浏览器与 Node.js 都能用。它用 `api` 作用域再导出
+`ktjs-iconify-utils` 封装 `@iconify/utils` 3.1.8，浏览器与 Node.js 都能用。它用 `api` 作用域再导出
 `ktjs-iconify-types`，所以图标数据类型跟着一起来。
 
 | 领域 | 代表函数 |

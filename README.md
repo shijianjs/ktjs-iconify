@@ -19,10 +19,10 @@ application bundle anyway.
 
 | Module | npm package | Upstream version | Wrapper version | Maven Central | Runtime |
 | --- | --- | --- | --- | --- | --- |
-| [ktjs-iconify-types](ktjs-iconify-types/README.md) | `@iconify/types` | 2.0.0 | 2.0.0-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-types?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-types) | Types only, no runtime code |
-| [ktjs-iconify-utils](ktjs-iconify-utils/README.md) | `@iconify/utils` | 3.1.7 | 3.1.7-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-utils?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-utils) | Browser and Node.js |
-| [ktjs-iconify-tools](ktjs-iconify-tools/README.md) | `@iconify/tools` | 5.0.14 | 5.0.14-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-tools?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-tools) | Node.js only |
-| [ktjs-iconify-icon](ktjs-iconify-icon/README.md) | `iconify-icon` | 3.0.4 | 3.0.4-kt.3 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-icon?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-icon) | Browser, Web Component |
+| [ktjs-iconify-types](ktjs-iconify-types/README.md) | `@iconify/types` | 2.0.0 | 2.0.0-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-types?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-types) | Types only, no runtime code |
+| [ktjs-iconify-utils](ktjs-iconify-utils/README.md) | `@iconify/utils` | 3.1.8 | 3.1.8-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-utils?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-utils) | Browser and Node.js |
+| [ktjs-iconify-tools](ktjs-iconify-tools/README.md) | `@iconify/tools` | 5.0.14 | 5.0.14-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-tools?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-tools) | Node.js only |
+| [ktjs-iconify-icon](ktjs-iconify-icon/README.md) | `iconify-icon` | 3.0.5 | 3.0.5-kt.7 | [![Maven Central](https://img.shields.io/maven-central/v/io.github.shijianjs/ktjs-iconify-icon?label=Maven%20Central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/io.github.shijianjs/ktjs-iconify-icon) | Browser, Web Component |
 
 `ktjs-iconify-utils` depends on `ktjs-iconify-types`, and `ktjs-iconify-tools` depends on
 `ktjs-iconify-utils`; the dependencies are exposed with `api`, so a single dependency brings the
@@ -88,7 +88,7 @@ After adding or upgrading an npm dependency in a module, refresh the shared lock
 
 ## Design notes
 
-- Kotlin 2.4.21, Kotlin/JS IR, ES module output (`useEsModules()`). Browser tests run through
+- Kotlin 2.5.0, Kotlin/JS IR, ES module output (`useEsModules()`). Browser tests run through
   the Playwright-based test DSL (`browser { test { chromium() } }`), not Karma.
 - `@JsModule` declarations must stay ESM-safe: a top-level `external val` with `@JsName` becomes
   a default import, so modules with named exports only (such as `iconify-icon`) are declared as
@@ -109,9 +109,9 @@ version with the one you need (`{upstream version}-kt.{revision}`):
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.7-kt.3")
-    implementation("io.github.shijianjs:ktjs-iconify-tools:5.0.14-kt.3")
-    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.4-kt.3")
+    implementation("io.github.shijianjs:ktjs-iconify-utils:3.1.8-kt.7")
+    implementation("io.github.shijianjs:ktjs-iconify-tools:5.0.14-kt.7")
+    implementation("io.github.shijianjs:ktjs-iconify-icon:3.0.5-kt.7")
 }
 ```
 

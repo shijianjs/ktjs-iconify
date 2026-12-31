@@ -15,7 +15,7 @@ import web.html.HtmlTagName
 /** The landing page: one section of cards, one card per icon. */
 internal class GalleryPage : DemoPage() {
     init {
-        texts.bind(HtmlTagName.a { textContent = english.docsLink; href = "docs/guide/icon-element" }) { textContent = it.docsLink }
+        texts.bind(HtmlTagName.a { textContent = english.docsLink; href = "docs/user-guide/icon-element" }) { textContent = it.docsLink }
             .also { addLink(it) }
 
         val section = SectionBlock.NAME { show(english.sectionTitle, english.sectionHint) }

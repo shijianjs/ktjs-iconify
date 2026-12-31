@@ -153,7 +153,7 @@ kotlin {
 ./gradlew build
 ./gradlew printPublishedVersions        # 确认每个模块的 {上游版本}-kt.1
 ./gradlew pagesSite
-./gradlew :demo:e2eTest                 # Playwright 浏览器由 kotlinInstallPlaywrightBrowsers 安装
+./gradlew :demo:e2eTest                 # Playwright 浏览器由 kotlinInstallPlaywrightChromium 安装
 ```
 
 发布链路在本地不碰网络预演一遍（签名密钥按「发布到 Maven Central」一节准备）：
@@ -655,7 +655,7 @@ klibs.io 没有需要提交的元数据文件，它从 Maven Central 和 GitHub 
   `demo/build/dist/js/productionExecutable`，`DemoServer` 用 Hutool 的 `SimpleServer` 在测试 JVM 内
   提供静态文件，不涉及 `build/pages` 与 API 文档。运行 `./gradlew :demo:e2eTest`；它不在 `check` 里，
   CI 在 `pagesSite` 之后单独执行。`jvmTest` 本身被禁用，避免 `build` / `check` 依赖浏览器。Playwright
-  与 Chromium 复用 `:ktjs-iconify-icon:kotlinInstallPlaywrightBrowsers`，因此
+  与 Chromium 复用 `:ktjs-iconify-icon:kotlinInstallPlaywrightChromium`，因此
   `com.microsoft.playwright:playwright` 的版本必须与 KGP 安装的 npm `playwright` 一致（当前都是
   1.61.0），升级 KGP 后若浏览器版本不匹配，重新跑安装任务。
 - 断言写法跟外壳走：页面内容在 `ktjs-demo-page` 自己的 shadow tree 里，`document.querySelectorAll`
